@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursed Encounters - A Jujutsu Kaisen Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <!-- Main Menu -->
+        <div id="mainMenu" class="screen active">
+            <div class="menu-content">
+                <h1>Cursed Encounters</h1>
+                <p class="subtitle">A Jujutsu Kaisen Adventure</p>
+                <button id="startBtn" class="btn-primary">Start Game</button>
+                <button id="continueBtn" class="btn-secondary">Continue</button>
+            </div>
+        </div>
+
+        <!-- Character Creation -->
+        <div id="characterCreation" class="screen">
+            <div class="menu-content">
+                <h2>Create Your Jujutsu Sorcerer</h2>
+                <div class="form-group">
+                    <label for="playerName">Sorcerer Name:</label>
+                    <input type="text" id="playerName" placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label>Choose Your Technique:</label>
+                    <div class="technique-grid">
+                        <div class="technique-card" data-technique="cursed-energy">
+                            <h3>Cursed Energy</h3>
+                            <p>High Attack, Low Defense</p>
+                        </div>
+                        <div class="technique-card" data-technique="shadow-magic">
+                            <h3>Shadow Magic</h3>
+                            <p>Balanced Stats</p>
+                        </div>
+                        <div class="technique-card" data-technique="barrier">
+                            <h3>Barrier Technique</h3>
+                            <p>Low Attack, High Defense</p>
+                        </div>
+                    </div>
+                </div>
+                <button id="createCharacterBtn" class="btn-primary">Begin Adventure</button>
+            </div>
+        </div>
+
+        <!-- Game World -->
+        <div id="gameWorld" class="screen">
+            <div class="hud">
+                <div class="player-info">
+                    <h3 id="playerNameDisplay"></h3>
+                    <div class="hp-bar">
+                        <div id="playerHPFill" class="hp-fill"></div>
+                    </div>
+                    <span id="playerHPText">HP: 100/100</span>
+                </div>
+                <div class="location-info">
+                    <h3 id="locationName">Village</h3>
+                    <p id="locationDesc">A peaceful starting village</p>
+                </div>
+                <button id="menuBtn" class="btn-small">Menu</button>
+            </div>
+
+            <canvas id="gameCanvas" width="800" height="600"></canvas>
+
+            <div class="controls">
+                <p>Use arrow keys to move | SPACE to interact</p>
+            </div>
+        </div>
+
+        <!-- Battle Screen -->
+        <div id="battleScreen" class="screen">
+            <div class="battle-container">
+                <div class="enemy-section">
+                    <div class="enemy-card">
+                        <h3 id="enemyName">Curse</h3>
+                        <canvas id="enemyCanvas" width="150" height="150"></canvas>
+                        <div class="hp-bar">
+                            <div id="enemyHPFill" class="hp-fill"></div>
+                        </div>
+                        <span id="enemyHPText">HP: 50/50</span>
+                    </div>
+                </div>
+
+                <div class="battle-info">
+                    <p id="battleMessage">Battle Start!</p>
+                </div>
+
+                <div class="player-section">
+                    <div class="player-card">
+                        <h3 id="battlePlayerName">Player</h3>
+                        <canvas id="playerCanvas" width="150" height="150"></canvas>
+                        <div class="hp-bar">
+                            <div id="battlePlayerHPFill" class="hp-fill"></div>
+                        </div>
+                        <span id="battlePlayerHPText">HP: 100/100</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="battle-actions">
+                <button id="attackBtn" class="btn-action">Attack</button>
+                <button id="skillBtn" class="btn-action">Skill</button>
+                <button id="itemBtn" class="btn-action">Item</button>
+                <button id="fleeBtn" class="btn-action">Flee</button>
+            </div>
+
+            <div id="skillMenu" class="action-menu" style="display: none;">
+                <h3>Choose Skill</h3>
+                <div id="skillList"></div>
+                <button id="backFromSkillBtn" class="btn-secondary">Back</button>
+            </div>
+        </div>
+
+        <!-- Pause Menu -->
+        <div id="pauseMenu" class="screen">
+            <div class="menu-content">
+                <h2>Paused</h2>
+                <button id="resumeBtn" class="btn-primary">Resume</button>
+                <button id="inventoryBtn" class="btn-secondary">Inventory</button>
+                <button id="statusBtn" class="btn-secondary">Status</button>
+                <button id="settingsBtn" class="btn-secondary">Settings</button>
+                <button id="mainMenuBtn" class="btn-secondary">Main Menu</button>
+            </div>
+        </div>
+
+        <!-- Inventory -->
+        <div id="inventory" class="screen">
+            <div class="menu-content">
+                <h2>Inventory</h2>
+                <div id="inventoryList" class="item-list"></div>
+                <button id="closeInventoryBtn" class="btn-secondary">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
